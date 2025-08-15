@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://cojaxfrs5wao"]
+
+[ext_resource type="Script" uid="uid://dpw2tu4k566n2" path="res://Characters/Player/GUI.gd" id="1_3mo81"]
+[ext_resource type="PackedScene" uid="uid://cqrw7jns6e0f0" path="res://Inventory/MainGUI.tscn" id="2_eptif"]
+[ext_resource type="PackedScene" uid="uid://pl7legwd8dgr" path="res://DialogueSystem/DialogueBox.tscn" id="4_eptif"]
+[ext_resource type="PackedScene" uid="uid://q4jy2ykdqepi" path="res://GUI/PauseMenu.tscn" id="4_yfgj6"]
+[ext_resource type="PackedScene" uid="uid://bf0jmi4bp0ets" path="res://ShopSystem/shop_ui.tscn" id="5_k501a"]
+[ext_resource type="PackedScene" uid="uid://4yedfuavkuw8" path="res://GUI/Notifications/Notifications.tscn" id="5_yfgj6"]
+
+[node name="GUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_3mo81")
+
+[node name="MouseClickArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Notifications" parent="." instance=ExtResource("5_yfgj6")]
+mouse_filter = 2
+
+[node name="MainGUI" parent="." instance=ExtResource("2_eptif")]
+visible = false
+
+[node name="DialogueBox" parent="." instance=ExtResource("4_eptif")]
+visible = false
+
+[node name="ShopUI" parent="." instance=ExtResource("5_k501a")]
+visible = false
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_yfgj6")]
+visible = false
+offset_left = -20.0
+offset_top = -20.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="Timer" type="Timer" parent="."]
+process_mode = 1
+
+[connection signal="gui_input" from="MouseClickArea" to="." method="_on_mouse_click_area_gui_input"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

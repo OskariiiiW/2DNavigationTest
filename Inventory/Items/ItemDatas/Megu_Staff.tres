@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ProjectileWeaponData" load_steps=8 format=3 uid="uid://c5f2ms0h3f376"]
+
+[ext_resource type="Script" uid="uid://dn2pj5oxt3mdo" path="res://Inventory/Items/Classes/C_ElementDmg.gd" id="1_h0pmp"]
+[ext_resource type="Script" uid="uid://c6xgot7qv1v7x" path="res://Inventory/Items/Classes/C_Effect.gd" id="2_cob5x"]
+[ext_resource type="Texture2D" uid="uid://bssab01l2ggfe" path="res://Inventory/Items/Textures/Weapon & Tool/MeguStaff.png" id="3_h0pmp"]
+[ext_resource type="Resource" uid="uid://ebqhbxty31nb" path="res://Inventory/Items/Projectiles/Firebolt/Fireball.tres" id="4_ybipj"]
+[ext_resource type="Script" uid="uid://bkd3foaeqx86x" path="res://Inventory/Items/Classes/C_RangedWeaponData.gd" id="5_ypwck"]
+
+[sub_resource type="Resource" id="Resource_3bpco"]
+script = ExtResource("1_h0pmp")
+element = 4
+value = 69
+penetration = 0
+metadata/_custom_type_script = "uid://dn2pj5oxt3mdo"
+
+[sub_resource type="Resource" id="Resource_hxf4v"]
+script = ExtResource("2_cob5x")
+buff_type = 0
+element = 0
+effect_type = 2
+stat_type = 0
+amount_type = 0
+value = 420.0
+duration = 0.0
+can_stack = false
+metadata/_custom_type_script = "uid://c6xgot7qv1v7x"
+
+[resource]
+script = ExtResource("5_ypwck")
+projectile = ExtResource("4_ybipj")
+damage = Array[ExtResource("1_h0pmp")]([SubResource("Resource_3bpco")])
+knockback = 69.0
+w_type = 0
+effects = Array[ExtResource("2_cob5x")]([SubResource("Resource_hxf4v")])
+on_hit_effects = Array[ExtResource("2_cob5x")]([])
+name = "Megu Staff"
+type = 13
+description = "A Staff"
+value = 999
+is_stackable = false
+tier = 5
+icon = ExtResource("3_h0pmp")
+metadata/_custom_type_script = "uid://bkd3foaeqx86x"

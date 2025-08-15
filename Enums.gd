@@ -1,0 +1,24 @@
+extends Node
+
+enum State {IDLE, MOVING, DODGE, DEFEATED, DIALOGUE}
+
+enum Direction {LEFT, UP, RIGHT, DOWN}
+
+enum Tier {COMMON, UNCOMMON, RARE, EPIC, LEGENDARY, MYTHIC, GODLY, DEMONIC}
+
+enum WeaponType {NONE, STAFF, BOW, SWORD}
+
+# NONE can act as true dmg (bypass all res)
+enum Element {NONE, PHYSICAL, POISON, MAGICAL, FIRE, ICE, AIR, EARTH, HOLY, CURSE}
+enum StatType {HP, SP, MP, ATK, CRATE, CDMG, EPEN, EDMG, DEF, RES, SPEED} #RESRC
+#enum ResourceType {NONE, HP, SP, MP} ??
+enum EffectType {RESTORE, DAMAGE, ENHANCE, WEAKEN, REGEN, REGENDOWN} #SKILLCOST
+enum AmountType {FLAT, PERCENT}
+enum BuffType {BUFF, DEBUFF, CURSE}
+
+enum SlotType {MISC, BOOK, CONSUMABLE, FOOD, MATERIAL, HEAD, NECK, BACK, CHEST, HANDS\
+, RING, LEGS, FEET, WEAPON, PREVIEW}
+
+enum RaceType {MISC, HUMAN, ELF, UNDEAD, DEMON}
+
+enum DialogueAction {FOLLOW, UNFOLLOW, SHOP, TRADE, COMBAT}

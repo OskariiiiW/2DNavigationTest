@@ -1,0 +1,50 @@
+Tooltip 
+	- display stat objects
+
+NPC & Stats 
+	- find out more about animated sprites to see if same npc scene can be used for all
+	- combat state
+	- make a class of "Character" that both npc and player extend - other using base in elem init is problem
+
+Buff 
+	- find better way to ensure every _ready() call finished
+	- some functions are exactly same in buff and npc buff - could combine??
+	- (buffs could store a value of how much they increased/decreased) - possibility to optimise handling?
+
+Messagebox
+	- dont scroll down automatically if scrolled up (tried, couldnt figure out)
+	- max message count? #messages.pop_front()
+
+Stats component(s)
+	- levelling up -> making base numbers bigger, will need a complete reset -> add a mechanic to level up
+	- maybe? buff, debuff and curse count tracker - makes effects like "when 3 or more buffs..."
+	- remove debuff func (testing left)
+
+MainGUI
+	- update inv player gold
+
+Skills
+	- cast time (ui near player with timer in seconds)
+
+Dialogue
+	- gold check
+
+Projectile
+	- implement knockback & piercing
+
+Weapon & Gear
+	- handle effects upon equip / game load (weapon missing)
+	- define what can crit and what cant
+	- equip conditions (check) (level, str, evil, good...)
+
+Player
+	- animated sprite shakes when moving in x directions
+
+Settings
+	- add setting for smooth camera movement - camera -> Position Smoothing -> Enabled
+
+Problems
+	- since inv slot row amount changes, it looks kinda weird
+
+ToDelete
+	- add message in notifications???

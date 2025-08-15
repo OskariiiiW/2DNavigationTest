@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://coolvlxerow16"]
+
+[ext_resource type="Texture2D" uid="uid://qcdmwuy80xof" path="res://Props/TxChestClosed.png" id="1_8tgkm"]
+[ext_resource type="Script" uid="uid://dhr8dct3yewj4" path="res://Props/Container.gd" id="1_quqxa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_quqxa"]
+size = Vector2(30, 30)
+
+[node name="Chest" type="StaticBody2D" groups=["Interactable"]]
+collision_layer = 16
+collision_mask = 14
+script = ExtResource("1_quqxa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8tgkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_quqxa")

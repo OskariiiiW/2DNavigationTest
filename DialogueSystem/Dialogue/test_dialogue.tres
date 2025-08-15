@@ -1,0 +1,334 @@
+[gd_resource type="Resource" script_class="NpcDialogue" load_steps=47 format=3 uid="uid://dkqjh8v3s40cv"]
+
+[ext_resource type="Script" uid="uid://b02c0nj0i6ex1" path="res://DialogueSystem/Classes/PlayerLine.gd" id="1_qwjid"]
+[ext_resource type="Script" uid="uid://cntgs0tnji4fm" path="res://DialogueSystem/Classes/Greeting.gd" id="1_yptf0"]
+[ext_resource type="Script" uid="uid://8ruo8pk1ok6r" path="res://DialogueSystem/Classes/SkillCheckGreeting.gd" id="2_jviit"]
+[ext_resource type="Script" uid="uid://co8jxamwkovub" path="res://DialogueSystem/Classes/DialogueLineAction.gd" id="2_l24rt"]
+[ext_resource type="Script" uid="uid://qq2v3ug40ygn" path="res://DialogueSystem/Classes/NpcDialogue.gd" id="2_qwjid"]
+[ext_resource type="Script" uid="uid://bamafm8wir0ii" path="res://DialogueSystem/Classes/DialogueLine.gd" id="3_rvkvr"]
+[ext_resource type="Resource" uid="uid://dwhsyhb0w3f32" path="res://Inventory/Items/ItemDatas/Log.tres" id="4_8ia0h"]
+[ext_resource type="Script" uid="uid://dsjemder3ffyo" path="res://DialogueSystem/Classes/PlayerLineItemCheck.gd" id="4_qmcgm"]
+[ext_resource type="Script" uid="uid://bowxhi5rvc4bf" path="res://DialogueSystem/Classes/DialogueItemCheck.gd" id="5_fy0yp"]
+[ext_resource type="Script" uid="uid://i6r75ulyjayn" path="res://DialogueSystem/Classes/PlayerLineSkillCheck.gd" id="7_jh358"]
+[ext_resource type="Script" uid="uid://bnq0d0nkwbj53" path="res://DialogueSystem/Classes/DialogueSkillCheck.gd" id="8_yptf0"]
+[ext_resource type="Script" uid="uid://btjaogve8eg3m" path="res://DialogueSystem/Classes/SkillCheckPlayerLine.gd" id="9_fy0yp"]
+
+[sub_resource type="Resource" id="Resource_3bel8"]
+script = ExtResource("1_yptf0")
+id = ""
+content = "helo {player}"
+is_locked = false
+metadata/_custom_type_script = "uid://cntgs0tnji4fm"
+
+[sub_resource type="Resource" id="Resource_ry7rw"]
+script = ExtResource("1_yptf0")
+id = "locked"
+content = "im locked!"
+is_locked = true
+metadata/_custom_type_script = "uid://cntgs0tnji4fm"
+
+[sub_resource type="Resource" id="Resource_ugq7p"]
+script = ExtResource("8_yptf0")
+skill = 0
+skill_element = 0
+required = 60.0
+metadata/_custom_type_script = "uid://bnq0d0nkwbj53"
+
+[sub_resource type="Resource" id="Resource_mh2nq"]
+script = ExtResource("2_jviit")
+skill_check = SubResource("Resource_ugq7p")
+id = ""
+content = "seems you are no small fry, {player}"
+is_locked = false
+metadata/_custom_type_script = "uid://8ruo8pk1ok6r"
+
+[sub_resource type="Resource" id="Resource_60bo7"]
+script = ExtResource("1_yptf0")
+id = ""
+content = "ni ni ni ni ni ni ni ni ni ni ni ni ni ni ni ni ni ni ni ni"
+is_locked = false
+metadata/_custom_type_script = "uid://cntgs0tnji4fm"
+
+[sub_resource type="Resource" id="Resource_rvkvr"]
+script = ExtResource("2_l24rt")
+action = 2
+id_to_lock = ""
+id_to_unlock = ""
+content = "*should not be visible*"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://co8jxamwkovub"
+
+[sub_resource type="Resource" id="Resource_qwjid"]
+script = ExtResource("1_qwjid")
+id = ""
+content = "Show shop"
+npc_line = SubResource("Resource_rvkvr")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_fy0yp"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = "locked"
+content = "okay then *unlocked*"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_jh358"]
+script = ExtResource("1_qwjid")
+id = ""
+content = "yes"
+npc_line = SubResource("Resource_fy0yp")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_yptf0"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "thatst what I thought"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_ahv6n"]
+script = ExtResource("1_qwjid")
+id = ""
+content = "nah"
+npc_line = SubResource("Resource_yptf0")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_qmcgm"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "are you sure {player}"
+player_lines = Array[ExtResource("1_qwjid")]([SubResource("Resource_jh358"), SubResource("Resource_ahv6n")])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_4lo5u"]
+script = ExtResource("1_qwjid")
+id = ""
+content = "unlock locked line"
+npc_line = SubResource("Resource_qmcgm")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_vpyaa"]
+script = ExtResource("2_l24rt")
+action = 0
+id_to_lock = ""
+id_to_unlock = ""
+content = "Then I will follow!!"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = true
+metadata/_custom_type_script = "uid://co8jxamwkovub"
+
+[sub_resource type="Resource" id="Resource_i4hkx"]
+script = ExtResource("1_qwjid")
+id = "locked"
+content = "We are unlocked!"
+npc_line = SubResource("Resource_vpyaa")
+already_said = false
+is_locked = true
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_jviit"]
+script = ExtResource("5_fy0yp")
+item = ExtResource("4_8ia0h")
+amount = 2
+metadata/_custom_type_script = "uid://bowxhi5rvc4bf"
+
+[sub_resource type="Resource" id="Resource_si2qq"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "Thank you kind sir!"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_4t4be"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "Dont lie to me!!!"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_8ia0h"]
+script = ExtResource("4_qmcgm")
+item_check = SubResource("Resource_jviit")
+on_fail_line = SubResource("Resource_4t4be")
+id = ""
+content = "Item check (2 logs)"
+npc_line = SubResource("Resource_si2qq")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://dsjemder3ffyo"
+
+[sub_resource type="Resource" id="Resource_8e7ni"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "Hmm... Seems you aren't a small fry after all"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_gc4db"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "You are too weak"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_y2ehm"]
+script = ExtResource("8_yptf0")
+skill = 1
+skill_element = 0
+required = 60.0
+metadata/_custom_type_script = "uid://bnq0d0nkwbj53"
+
+[sub_resource type="Resource" id="Resource_geb4o"]
+script = ExtResource("7_jh358")
+skill_check = SubResource("Resource_y2ehm")
+on_fail_line = SubResource("Resource_gc4db")
+id = ""
+content = "Skillcheck (HP, 60)"
+npc_line = SubResource("Resource_8e7ni")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://i6r75ulyjayn"
+
+[sub_resource type="Resource" id="Resource_0evry"]
+script = ExtResource("2_l24rt")
+action = 0
+id_to_lock = ""
+id_to_unlock = ""
+content = "khajit will follow"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = true
+metadata/_custom_type_script = "uid://co8jxamwkovub"
+
+[sub_resource type="Resource" id="Resource_1sni3"]
+script = ExtResource("1_qwjid")
+id = "follow"
+content = "folow me"
+npc_line = SubResource("Resource_0evry")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_viswi"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "hmm... i guess you do have some potential"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_y8u1q"]
+script = ExtResource("2_l24rt")
+action = 3
+id_to_lock = ""
+id_to_unlock = ""
+content = "bitch ass is too retarded to be called a mage"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = true
+metadata/_custom_type_script = "uid://co8jxamwkovub"
+
+[sub_resource type="Resource" id="Resource_dnc67"]
+script = ExtResource("8_yptf0")
+skill = 3
+skill_element = 0
+required = 1000.0
+metadata/_custom_type_script = "uid://bnq0d0nkwbj53"
+
+[sub_resource type="Resource" id="Resource_pklu0"]
+script = ExtResource("7_jh358")
+skill_check = SubResource("Resource_dnc67")
+on_fail_line = SubResource("Resource_y8u1q")
+id = ""
+content = "i be the greates mage who ever livid"
+npc_line = SubResource("Resource_viswi")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://i6r75ulyjayn"
+
+[sub_resource type="Resource" id="Resource_jqkav"]
+script = ExtResource("2_l24rt")
+action = 1
+id_to_lock = ""
+id_to_unlock = ""
+content = "grrr!"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = true
+metadata/_custom_type_script = "uid://co8jxamwkovub"
+
+[sub_resource type="Resource" id="Resource_ykluc"]
+script = ExtResource("1_qwjid")
+id = "unfollow"
+content = "get away from me, you creep!"
+npc_line = SubResource("Resource_jqkav")
+already_said = false
+is_locked = true
+metadata/_custom_type_script = "uid://b02c0nj0i6ex1"
+
+[sub_resource type="Resource" id="Resource_0idyj"]
+script = ExtResource("3_rvkvr")
+id_to_lock = ""
+id_to_unlock = ""
+content = "So it seems"
+player_lines = Array[ExtResource("1_qwjid")]([])
+can_exit = true
+closes_dialogue = false
+metadata/_custom_type_script = "uid://bamafm8wir0ii"
+
+[sub_resource type="Resource" id="Resource_18ku8"]
+script = ExtResource("8_yptf0")
+skill = 0
+skill_element = 0
+required = 999.0
+metadata/_custom_type_script = "uid://bnq0d0nkwbj53"
+
+[sub_resource type="Resource" id="Resource_lspa2"]
+script = ExtResource("9_fy0yp")
+skill_check = SubResource("Resource_18ku8")
+id = ""
+content = "I like turtles!!"
+npc_line = SubResource("Resource_0idyj")
+already_said = false
+is_locked = false
+metadata/_custom_type_script = "uid://btjaogve8eg3m"
+
+[resource]
+script = ExtResource("2_qwjid")
+greetings = Array[ExtResource("1_yptf0")]([SubResource("Resource_3bel8"), SubResource("Resource_ry7rw"), SubResource("Resource_mh2nq"), SubResource("Resource_60bo7")])
+player_lines = Array[ExtResource("1_qwjid")]([SubResource("Resource_qwjid"), SubResource("Resource_4lo5u"), SubResource("Resource_i4hkx"), SubResource("Resource_8ia0h"), SubResource("Resource_geb4o"), SubResource("Resource_1sni3"), SubResource("Resource_pklu0"), SubResource("Resource_ykluc"), SubResource("Resource_lspa2")])
+metadata/_custom_type_script = "uid://qq2v3ug40ygn"

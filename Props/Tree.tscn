@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjwl7fuj3vqkn"]
+
+[ext_resource type="Script" uid="uid://bx2cl6ebh7gr8" path="res://Props/Prop.gd" id="1_eib50"]
+[ext_resource type="Texture2D" uid="uid://dafjlu84dkqsm" path="res://Tilemap/TX Plant.png" id="1_hrsqw"]
+[ext_resource type="PackedScene" uid="uid://fgvcihc0lwtn" path="res://Props/PropsComponent.tscn" id="2_ir6vn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir6vn"]
+size = Vector2(10, 10.25)
+
+[node name="Tree" type="StaticBody2D" node_paths=PackedStringArray("props_component") groups=["Damageable"]]
+collision_layer = 16
+collision_mask = 10
+script = ExtResource("1_eib50")
+props_component = NodePath("PropsComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -60.28)
+texture = ExtResource("1_hrsqw")
+region_enabled = true
+region_rect = Rect2(24, 14, 113, 139)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.875)
+shape = SubResource("RectangleShape2D_ir6vn")
+
+[node name="PropsComponent" parent="." instance=ExtResource("2_ir6vn")]
+Name = "Treeeee"

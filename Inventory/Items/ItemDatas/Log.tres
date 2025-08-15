@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://dwhsyhb0w3f32"]
+
+[ext_resource type="Script" uid="uid://xhdg0s8pfndi" path="res://Inventory/Items/Classes/C_ItemData.gd" id="1_57ghk"]
+[ext_resource type="Texture2D" uid="uid://nqpaywqmjpi5" path="res://Inventory/Items/Textures/Material/Wood Log.png" id="1_cv1su"]
+
+[resource]
+script = ExtResource("1_57ghk")
+name = "Log"
+type = 4
+description = "Logs from a tree"
+value = 5
+is_stackable = true
+tier = 0
+icon = ExtResource("1_cv1su")
+metadata/_custom_type_script = "uid://xhdg0s8pfndi"

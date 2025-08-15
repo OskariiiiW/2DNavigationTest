@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=6 format=3 uid="uid://dl41njirfhnqf"]
+
+[ext_resource type="Script" uid="uid://c6xgot7qv1v7x" path="res://Inventory/Items/Classes/C_Effect.gd" id="1_qqk2v"]
+[ext_resource type="Script" uid="uid://dmrosrr2i3jyc" path="res://Inventory/Items/Classes/C_EquipmentData.gd" id="2_llguf"]
+[ext_resource type="Texture2D" uid="uid://yrq2jxxm2kkr" path="res://Inventory/Items/Textures/RavenFantasyIcons32.png" id="2_t57p3"]
+
+[sub_resource type="Resource" id="Resource_j1o55"]
+script = ExtResource("1_qqk2v")
+buff_type = 1
+element = 0
+effect_type = 3
+stat_type = 0
+amount_type = 0
+value = 1e+07
+duration = 0.0
+can_stack = false
+metadata/_custom_type_script = "uid://c6xgot7qv1v7x"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aw83w"]
+atlas = ExtResource("2_t57p3")
+region = Rect2(448, 3808, 32, 32)
+
+[resource]
+script = ExtResource("2_llguf")
+physical = 9999
+poison = 0
+magical = 0
+fire = 0
+ice = 0
+air = 0
+earth = 0
+holy = 0
+curse = 0
+effects = Array[ExtResource("1_qqk2v")]([SubResource("Resource_j1o55")])
+name = "Helmet"
+type = 5
+description = "Protects you noggin"
+value = 69
+is_stackable = false
+tier = 7
+icon = SubResource("AtlasTexture_aw83w")
+metadata/_custom_type_script = "uid://dmrosrr2i3jyc"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="InventoryData" load_steps=12 format=3 uid="uid://d2hxsrrvtahp0"]
+
+[ext_resource type="Script" uid="uid://dcvv45lybrqf4" path="res://Inventory/InventoryData.gd" id="1_vs1mp"]
+[ext_resource type="Script" uid="uid://bv57jypmrlflj" path="res://Inventory/SlotData.gd" id="2_xewr0"]
+[ext_resource type="Resource" uid="uid://dv60o1bp3uet5" path="res://Inventory/Items/ItemDatas/Apple.tres" id="3_bvxmu"]
+[ext_resource type="Resource" uid="uid://dwhsyhb0w3f32" path="res://Inventory/Items/ItemDatas/Log.tres" id="4_dmvey"]
+[ext_resource type="Resource" uid="uid://c5f2ms0h3f376" path="res://Inventory/Items/ItemDatas/Megu_Staff.tres" id="5_num85"]
+[ext_resource type="Resource" uid="uid://dl41njirfhnqf" path="res://Inventory/Items/ItemDatas/Helmet.tres" id="6_dmvey"]
+
+[sub_resource type="Resource" id="Resource_3o6t3"]
+script = ExtResource("2_xewr0")
+item_data = ExtResource("3_bvxmu")
+quantity = 3
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[sub_resource type="Resource" id="Resource_5hf6a"]
+script = ExtResource("2_xewr0")
+item_data = ExtResource("4_dmvey")
+quantity = 3
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[sub_resource type="Resource" id="Resource_er45b"]
+script = ExtResource("2_xewr0")
+item_data = ExtResource("5_num85")
+quantity = 1
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[sub_resource type="Resource" id="Resource_bvxmu"]
+script = ExtResource("2_xewr0")
+item_data = ExtResource("3_bvxmu")
+quantity = 98
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[sub_resource type="Resource" id="Resource_num85"]
+script = ExtResource("2_xewr0")
+item_data = ExtResource("6_dmvey")
+quantity = 1
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[resource]
+script = ExtResource("1_vs1mp")
+gold = 500
+slot_datas = Array[ExtResource("2_xewr0")]([SubResource("Resource_3o6t3"), SubResource("Resource_5hf6a"), SubResource("Resource_er45b"), SubResource("Resource_bvxmu"), SubResource("Resource_num85"), null, null, null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://dcvv45lybrqf4"

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Projectile" load_steps=7 format=3 uid="uid://ebqhbxty31nb"]
+
+[ext_resource type="Script" uid="uid://cgbqkmo60ujkp" path="res://Inventory/Items/Classes/C_Projectile.gd" id="1_efrtr"]
+[ext_resource type="Material" uid="uid://bgd7o78n4dead" path="res://Inventory/Items/Projectiles/Firebolt/firebolt_impact.tres" id="1_o075f"]
+[ext_resource type="Script" uid="uid://dn2pj5oxt3mdo" path="res://Inventory/Items/Classes/C_ElementDmg.gd" id="1_od54k"]
+[ext_resource type="Material" uid="uid://ry1uubv7xplw" path="res://Inventory/Items/Projectiles/Firebolt/firebolt_trail.tres" id="3_uuqkj"]
+
+[sub_resource type="Resource" id="Resource_a7h5f"]
+script = ExtResource("1_od54k")
+element = 3
+value = 69
+penetration = 0
+metadata/_custom_type_script = "uid://dn2pj5oxt3mdo"
+
+[sub_resource type="Resource" id="Resource_m2kmr"]
+script = ExtResource("1_od54k")
+element = 8
+value = 420
+penetration = 0
+metadata/_custom_type_script = "uid://dn2pj5oxt3mdo"
+
+[resource]
+script = ExtResource("1_efrtr")
+name = "Fireball"
+damage = Array[ExtResource("1_od54k")]([SubResource("Resource_a7h5f"), SubResource("Resource_m2kmr")])
+speed = 5.0
+duration = 2.0
+is_piercing = false
+knockback = 0.0
+trail = ExtResource("3_uuqkj")
+impact = ExtResource("1_o075f")
+metadata/_custom_type_script = "uid://cgbqkmo60ujkp"

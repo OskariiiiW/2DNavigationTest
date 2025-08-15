@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dee7nqq4khvcb"]
+
+[ext_resource type="Texture2D" uid="uid://bssab01l2ggfe" path="res://Inventory/Items/Textures/Weapon & Tool/MeguStaff.png" id="1_re55i"]
+[ext_resource type="Script" uid="uid://8c1va5mturh8" path="res://Inventory/Items/Weapon_Staff.gd" id="1_vj6xf"]
+[ext_resource type="Resource" uid="uid://ebqhbxty31nb" path="res://Inventory/Items/Projectiles/Firebolt/Fireball.tres" id="2_8i2s6"]
+
+[node name="Weapon_Staff" type="Node2D"]
+script = ExtResource("1_vj6xf")
+projectile = ExtResource("2_8i2s6")
+
+[node name="WeaponTexture" type="Sprite2D" parent="."]
+texture = ExtResource("1_re55i")
+offset = Vector2(20, 0)
+
+[node name="ProjectileMarker" type="Marker2D" parent="."]
+position = Vector2(24, 0)

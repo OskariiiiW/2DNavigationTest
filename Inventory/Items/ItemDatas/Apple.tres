@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConsumableData" load_steps=4 format=3 uid="uid://dv60o1bp3uet5"]
+
+[ext_resource type="Script" uid="uid://c6xgot7qv1v7x" path="res://Inventory/Items/Classes/C_Effect.gd" id="1_3h2xm"]
+[ext_resource type="Script" uid="uid://cgphnuqvhii5s" path="res://Inventory/Items/Classes/C_ConsumableData.gd" id="2_06x63"]
+[ext_resource type="Texture2D" uid="uid://dutyat6n4fcwe" path="res://Inventory/Items/Textures/Food/Apple.png" id="2_tvwfu"]
+
+[resource]
+script = ExtResource("2_06x63")
+effects = Array[ExtResource("1_3h2xm")]([])
+name = "Apple"
+type = 2
+description = "Juicy"
+value = 10
+is_stackable = true
+tier = 0
+icon = ExtResource("2_tvwfu")
+metadata/_custom_type_script = "uid://cgphnuqvhii5s"

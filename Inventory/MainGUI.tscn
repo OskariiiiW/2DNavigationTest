@@ -1,0 +1,308 @@
+[gd_scene load_steps=18 format=3 uid="uid://cqrw7jns6e0f0"]
+
+[ext_resource type="Script" uid="uid://c0n16aaw1drk1" path="res://Inventory/MainGUI.gd" id="1_06eqb"]
+[ext_resource type="Shader" uid="uid://dolp2lqxvuk7p" path="res://Shaders/PauseMenu.gdshader" id="2_dp5ku"]
+[ext_resource type="Script" uid="uid://babf5l0p6ed74" path="res://Inventory/GearContainer.gd" id="3_erscu"]
+[ext_resource type="PackedScene" uid="uid://b2fugegady8mk" path="res://Inventory/ItemSlot.tscn" id="3_qjpuv"]
+[ext_resource type="PackedScene" uid="uid://bdob6pfoumivb" path="res://Inventory/RightClickMenu.tscn" id="4_dp5ku"]
+[ext_resource type="Texture2D" uid="uid://yrq2jxxm2kkr" path="res://Inventory/Items/Textures/RavenFantasyIcons32.png" id="4_fqab2"]
+[ext_resource type="Texture2D" uid="uid://derawp6axlvld" path="res://Characters/shop_ui_npc.png" id="4_qjpuv"]
+[ext_resource type="Texture2D" uid="uid://dlgtua84ujsiu" path="res://Inventory/Items/Textures/Weapon & Tool/Wooden Sword.png" id="8_qtod0"]
+[ext_resource type="Texture2D" uid="uid://xuc3b0jeu66f" path="res://Inventory/Items/Textures/Equipment/Bag.png" id="9_wbj40"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jmfrp"]
+shader = ExtResource("2_dp5ku")
+shader_parameter/lod = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erscu"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(0, 3808, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tpaq"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(0, 3840, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7641a"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(0, 3872, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jd2j"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(0, 3936, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtod0"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(352, 3680, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbj40"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(0, 3904, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmi8k"]
+atlas = ExtResource("4_fqab2")
+region = Rect2(128, 3680, 32, 32)
+
+[node name="MainGUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06eqb")
+
+[node name="Blur" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_jmfrp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(0, 550)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -399.0
+offset_top = -291.0
+offset_right = 399.0
+offset_bottom = 291.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="ColorRect2" type="ColorRect" parent="Margin"]
+layout_mode = 2
+color = Color(0.113725, 0.113725, 0.113725, 1)
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="TabBar" type="TabBar" parent="Margin/VBox"]
+layout_mode = 2
+current_tab = 0
+tab_count = 3
+tab_0/title = "Inventory"
+tab_1/title = "Abilities"
+tab_2/title = "Stats"
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBox"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="Inventory" type="HBoxContainer" parent="Margin/VBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="ExtInv" type="GridContainer" parent="Margin/VBox/Margin/Inventory"]
+visible = false
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+columns = 7
+
+[node name="HBoxC" type="HBoxContainer" parent="Margin/VBox/Margin/Inventory"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 30
+
+[node name="Inv" type="GridContainer" parent="Margin/VBox/Margin/Inventory/HBoxC"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+columns = 9
+
+[node name="GearContainer" type="HBoxContainer" parent="Margin/VBox/Margin/Inventory/HBoxC"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+script = ExtResource("3_erscu")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer"]
+layout_mode = 2
+
+[node name="Head" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 5
+
+[node name="HeadIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Head"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_erscu")
+
+[node name="Chest" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 8
+
+[node name="ChestIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Chest"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_1tpaq")
+
+[node name="Legs" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 11
+
+[node name="LegsIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Legs"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_7641a")
+
+[node name="Feet" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 12
+
+[node name="FeetIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Feet"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_8jd2j")
+
+[node name="HBox" type="VBoxContainer" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="PlayerTexture" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/HBox"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("4_qjpuv")
+expand_mode = 4
+
+[node name="Weapon" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/HBox" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+size_flags_horizontal = 1
+size_flags_vertical = 8
+slot_type = 13
+
+[node name="WeaponIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/HBox/Weapon"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_qtod0")
+
+[node name="VBox2" type="VBoxContainer" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="Neck" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 6
+
+[node name="NeckIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Neck"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_qtod0")
+
+[node name="Back" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 7
+
+[node name="BackIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Back"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_wbj40")
+
+[node name="Hands" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 9
+
+[node name="HandsIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Hands"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_wbj40")
+
+[node name="Ring" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2" instance=ExtResource("3_qjpuv")]
+layout_mode = 2
+slot_type = 10
+
+[node name="RingIcon" type="TextureRect" parent="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Ring"]
+modulate = Color(1, 1, 1, 0.0980392)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_fmi8k")
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Label2" type="Label" parent="Margin/VBox/HBox"]
+layout_mode = 2
+text = "Level: 1"
+
+[node name="Label3" type="Label" parent="Margin/VBox/HBox"]
+layout_mode = 2
+text = "XP: 0/10"
+
+[node name="Label" type="Label" parent="Margin/VBox/HBox"]
+layout_mode = 2
+text = "Gold: 9001"
+
+[node name="GrabbedSlot" parent="." instance=ExtResource("3_qjpuv")]
+visible = false
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 0
+slot_type = 14
+
+[node name="RightClickMenu" parent="." instance=ExtResource("4_dp5ku")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 150.0
+offset_bottom = 75.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="GearSlotClicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" to="." method="_on_gear_container_gear_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Head" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_head_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Chest" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_chest_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Legs" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_legs_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox/Feet" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_feet_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/HBox/Weapon" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_weapon_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Neck" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_neck_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Back" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_back_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Hands" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_hands_slot_clicked"]
+[connection signal="slot_clicked" from="Margin/VBox/Margin/Inventory/HBoxC/GearContainer/VBox2/Ring" to="Margin/VBox/Margin/Inventory/HBoxC/GearContainer" method="_on_ring_slot_clicked"]
+[connection signal="action_pressed" from="RightClickMenu" to="." method="_on_right_click_menu_action_pressed"]
+[connection signal="drop_amount_selected" from="RightClickMenu" to="." method="_on_right_click_menu_drop_amount_selected"]

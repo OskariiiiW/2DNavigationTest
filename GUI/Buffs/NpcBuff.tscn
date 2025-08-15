@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnili6qsrkejb"]
+
+[ext_resource type="Script" uid="uid://c5r8dpx8g2fia" path="res://GUI/Buffs/NpcBuff.gd" id="1_iaj1f"]
+
+[node name="NpcBuff" type="Timer"]
+process_mode = 1
+script = ExtResource("1_iaj1f")

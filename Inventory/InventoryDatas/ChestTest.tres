@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="InventoryData" load_steps=9 format=3 uid="uid://c26mx02d8r2e7"]
+
+[ext_resource type="Script" uid="uid://dcvv45lybrqf4" path="res://Inventory/InventoryData.gd" id="1_57vyo"]
+[ext_resource type="Script" uid="uid://bv57jypmrlflj" path="res://Inventory/SlotData.gd" id="2_q4cri"]
+[ext_resource type="Resource" uid="uid://c5f2ms0h3f376" path="res://Inventory/Items/ItemDatas/Megu_Staff.tres" id="3_xr54t"]
+[ext_resource type="Resource" uid="uid://dwhsyhb0w3f32" path="res://Inventory/Items/ItemDatas/Log.tres" id="4_hjv8a"]
+[ext_resource type="Resource" uid="uid://dv60o1bp3uet5" path="res://Inventory/Items/ItemDatas/Apple.tres" id="5_v5lgn"]
+
+[sub_resource type="Resource" id="Resource_jlify"]
+script = ExtResource("2_q4cri")
+item_data = ExtResource("3_xr54t")
+quantity = 1
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[sub_resource type="Resource" id="Resource_7qmku"]
+script = ExtResource("2_q4cri")
+item_data = ExtResource("4_hjv8a")
+quantity = 15
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[sub_resource type="Resource" id="Resource_lfgln"]
+script = ExtResource("2_q4cri")
+item_data = ExtResource("5_v5lgn")
+quantity = 99
+metadata/_custom_type_script = "uid://bv57jypmrlflj"
+
+[resource]
+script = ExtResource("1_57vyo")
+gold = 0
+slot_datas = Array[ExtResource("2_q4cri")]([SubResource("Resource_jlify"), null, SubResource("Resource_7qmku"), null, SubResource("Resource_lfgln"), null])
+metadata/_custom_type_script = "uid://dcvv45lybrqf4"

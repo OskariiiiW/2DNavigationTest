@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdob6pfoumivb"]
+
+[ext_resource type="Script" uid="uid://crcd65tvyo5b1" path="res://Inventory/RightClickMenu.gd" id="1_0spmc"]
+
+[node name="RightClickMenu" type="Panel"]
+custom_minimum_size = Vector2(150, 75)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0spmc")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="NormalView" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Use" type="Button" parent="MarginContainer/NormalView"]
+layout_mode = 2
+text = "Use"
+
+[node name="Drop" type="Button" parent="MarginContainer/NormalView"]
+layout_mode = 2
+text = "Drop
+"
+
+[node name="DropView" type="VBoxContainer" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/DropView"]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+rounded = true
+
+[node name="Label" type="Label" parent="MarginContainer/DropView"]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Confirm" type="Button" parent="MarginContainer/DropView"]
+layout_mode = 2
+text = "Confirm
+"
+
+[connection signal="pressed" from="MarginContainer/NormalView/Use" to="." method="_on_use_pressed"]
+[connection signal="pressed" from="MarginContainer/NormalView/Drop" to="." method="_on_drop_pressed"]
+[connection signal="value_changed" from="MarginContainer/DropView/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="MarginContainer/DropView/Confirm" to="." method="_on_confirm_pressed"]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://c71jepd37u88o"]
+
+[ext_resource type="Script" uid="uid://c1be6asod6mtw" path="res://GUI/DamageNumber.gd" id="1_httt6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6spqx"]
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="DamageNumber" type="Control"]
+z_index = 1
+custom_minimum_size = Vector2(40, 25)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 25.0
+script = ExtResource("1_httt6")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_top = 1.0
+offset_right = 40.0
+offset_bottom = 24.0
+text = "404"
+label_settings = SubResource("LabelSettings_6spqx")
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
